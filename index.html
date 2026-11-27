@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelForge – Mini Logo & Icon Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div><h1>PixelForge</h1><p>Mini Logo & Icon Studio</p></div>
+    <div class="top-actions">
+      <button id="undoBtn" class="btn ghost" title="Undo last action">↶ Undo</button>
+      <button id="clearBtn" class="btn ghost">Clear canvas</button>
+      <button id="pngBtn" class="btn primary">Export PNG ↓</button>
+      <button id="svgBtn" class="btn dark">Export SVG ↓</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Build your logo</h2>
+        <p class="muted">Choose an element, then customize it.</p>
+        <div class="tool-grid">
+          <button class="tool active" data-tool="select"><span>↖</span>Select / Move</button>
+          <button class="tool" data-tool="circle"><span>○</span>Circle</button>
+          <button class="tool" data-tool="square"><span>□</span>Square</button>
+          <button class="tool" data-tool="triangle"><span>△</span>Triangle</button>
+          <button class="tool" data-tool="star"><span>☆</span>Star</button>
+          <button class="tool" data-tool="text"><span>T</span>Add text</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Style</h2>
+        <label class="field"><span>Fill color</span><input id="fillColor" type="color" value="#6c5ce7"></label>
+        <label class="field"><span>Text / shape size</span><input id="sizeRange" type="range" min="20" max="220" value="100"></label>
+        <label class="field"><span>Canvas background</span><input id="bgColor" type="color" value="#ffffff"></label>
+        <button id="transparentBtn" class="btn outline full">Transparent background</button>
+      </section>
+
+      <section class="panel">
+        <h2>Text options</h2>
+        <input id="textInput" class="text-input" type="text" maxlength="40" placeholder="Your brand name">
+        <select id="fontSelect" class="text-input">
+          <option value="Arial, sans-serif">Modern Sans</option>
+          <option value="Georgia, serif">Classic Serif</option>
+          <option value="Impact, sans-serif">Bold Display</option>
+          <option value="monospace">Mono</option>
+        </select>
+        <button id="addTextBtn" class="btn outline full">Add text to canvas</button>
+      </section>
+
+      <section class="panel tips">
+        <h2>Quick tips</h2>
+        <p>• Click an element to select it.</p>
+        <p>• Drag to move it around.</p>
+        <p>• Use the color and size controls to style.</p>
+        <p>• Press Delete to remove selection.</p>
+      </section>
+    </aside>
+
+    <section class="editor-area">
+      <div class="canvas-toolbar">
+        <div><strong>Logo canvas</strong><span class="muted"> · 600 × 600</span></div>
+        <div id="selectionLabel" class="selection-label">No element selected</div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="logoCanvas" width="600" height="600" aria-label="Logo design canvas"></canvas>
+      </div>
+      <div class="bottom-note">PixelForge works locally in your browser. Your design stays on your device.</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
